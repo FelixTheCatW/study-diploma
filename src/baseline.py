@@ -61,9 +61,7 @@ def rule_baseline_labels(
         }
 
     labels = pd.Series(1, index=features.index, dtype=int)
-    plant = (fiber >= thresholds["fiber_high"]) & (
-        energy < thresholds["energy_median"]
-    )
+    plant = (fiber >= thresholds["fiber_high"]) & (energy < thresholds["energy_median"])
     labels[plant] = 2
     labels[energy >= thresholds["energy_high"]] = 0
     return labels, thresholds
@@ -101,9 +99,7 @@ def _fit_on_subset(
 ) -> Pipeline:
     preprocessing = make_preprocessing_pipeline(continuous, indicators)
     model = make_model("kmeans", k, random_state=random_state)
-    pipeline = Pipeline(
-        steps=[("preprocessing", preprocessing), ("clustering", model)]
-    )
+    pipeline = Pipeline(steps=[("preprocessing", preprocessing), ("clustering", model)])
     pipeline.fit(x[[*continuous, *indicators]])
     return pipeline
 
@@ -175,13 +171,9 @@ def user_group_stability(
 def summarize_users(stability: pd.DataFrame) -> dict[str, float]:
     return {
         "n_iterations": float(len(stability)),
-        "median_ari_users_bootstrap": float(
-            stability["ari_users_bootstrap"].median()
-        ),
+        "median_ari_users_bootstrap": float(stability["ari_users_bootstrap"].median()),
         "median_ari_users_holdout": float(stability["ari_users_holdout"].median()),
-        "q1_ari_users_holdout": float(
-            stability["ari_users_holdout"].quantile(0.25)
-        ),
+        "q1_ari_users_holdout": float(stability["ari_users_holdout"].quantile(0.25)),
         "min_ari_users_holdout": float(stability["ari_users_holdout"].min()),
     }
 
@@ -233,7 +225,9 @@ def run_baseline(
         "k": k,
         "n_meals": int(len(core)),
         "n_users": int(core["id"].nunique()),
-        "rule_thresholds": {key: float(value) for key, value in rule_thresholds.items()},
+        "rule_thresholds": {
+            key: float(value) for key, value in rule_thresholds.items()
+        },
         "ari_rule_vs_clusters": comparison["ari"],
         "nmi_rule_vs_clusters": comparison["nmi"],
         **summarize_users(stability),
@@ -282,8 +276,7 @@ def main(argv: list[str] | None = None) -> int:
         "",
         "Пороги: "
         + ", ".join(
-            f"{key} = {value:.3f}"
-            for key, value in metadata["rule_thresholds"].items()
+            f"{key} = {value:.3f}" for key, value in metadata["rule_thresholds"].items()
         ),
         "",
         f"ARI правила и кластеров: {metadata['ari_rule_vs_clusters']:.3f}; "
@@ -296,8 +289,7 @@ def main(argv: list[str] | None = None) -> int:
         f"Итераций: {int(metadata['n_iterations'])}; доля пользователей "
         "в обучении 80 %.",
         "",
-        f"- ARI на всей выборке: медиана "
-        f"{metadata['median_ari_users_bootstrap']:.3f};",
+        f"- ARI на всей выборке: медиана {metadata['median_ari_users_bootstrap']:.3f};",
         f"- ARI на исключённых пользователях: медиана "
         f"{metadata['median_ari_users_holdout']:.3f}, "
         f"Q1 {metadata['q1_ari_users_holdout']:.3f}, "
@@ -310,11 +302,8 @@ def main(argv: list[str] | None = None) -> int:
         "- Если ARI по пользователям заметно ниже ARI по приёмам, решение "
         "частично опирается на индивидуальные особенности дневников, а не "
         "на состав приёма.",
-    
     ]
-    (reports_dir / "baseline_report.md").write_text(
-        "\n".join(report), encoding="utf-8"
-    )
+    (reports_dir / "baseline_report.md").write_text("\n".join(report), encoding="utf-8")
     print(json.dumps(metadata, ensure_ascii=False, indent=2))
     return 0
 

@@ -224,3 +224,6 @@ tests/.pytest_tmp/
 
 data/
 models/
+
+# Локальный архив docx-версий документов
+_docx_backup_*.zip
