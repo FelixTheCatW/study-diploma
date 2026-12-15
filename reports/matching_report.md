@@ -117,3 +117,22 @@ uv run pytest -q
 
 Результат: `data/processed/product_table.csv`, `meal_table.csv`,
 `day_table.csv`. Кэш `data/` в репозиторий не входит.
+
+## 8. Версии и контроль воспроизводимости
+
+| Объект | Значение |
+|---|---|
+| Справочник | USDA FoodData Central, срез `FoodData_Central_csv_2026-04-30` (`USDA_DIR_NAME` в `src/config.py`) |
+| Таблица сопоставления | `src/resources/product_fdc_map.csv`, 197 строк |
+| SHA-256 карты сопоставления | `3976f60528017f7f9e05631d17196950b4b50eb4600cbb9cbac9d5305932080f` |
+| Таблица приёмов | `data/processed/meal_table.csv`, 15 323 строки |
+| SHA-256 таблицы приёмов | `4bdb11259e534c59e15ba4cea4d3c95d06f3da9658bb093cbd6ce797c9ccab13` |
+
+Значения не вводятся вручную: `uv run python -m src.cluster` пишет их в
+`reports/clustering/run_metadata.json` → `data_sources` (`usda_release`,
+`product_map.rows`, `product_map.sha256`, `meal_table.sha256`) и дублирует в
+шапке `reports/clustering/clustering_report.md`. Совпадение хешей после
+повторной сборки подтверждает, что справочник и карта сопоставления не
+подменены; расхождение означает, что метрики и профили кластеров подлежат
+пересчёту и результаты не публикуются до него.
+

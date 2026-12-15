@@ -167,3 +167,47 @@ def test_missing_model_raises(tmp_path):
             },
             model_path=tmp_path / "missing.joblib",
         )
+
+
+def test_missing_input_is_false_when_all_nutrients_present(inference_paths):
+    result = infer_meal(
+        {
+            "energy_kcal": 200.0,
+            "protein_g": 10.0,
+            "fat_g": 5.0,
+            "carbohydrates_g": 20.0,
+            "fiber_g": 2.0,
+            "sugars_g": 3.0,
+            "saturated_fat_g": 1.0,
+            "cholesterol_mg": 10.0,
+            "sodium_mg": 100.0,
+            "potassium_mg": 200.0,
+            "water_g": 60.0,
+        },
+        n_products=2,
+        **inference_paths,
+    )
+    assert result.missing_input is False
+
+
+def test_low_protein_flag_fires_in_single_meal_inference(inference_paths):
+    result = infer_meal(
+        {
+            "energy_kcal": 300.0,
+            "protein_g": 6.0,
+            "fat_g": 5.0,
+            "carbohydrates_g": 20.0,
+            "fiber_g": 2.0,
+            "sugars_g": 3.0,
+            "saturated_fat_g": 1.0,
+            "cholesterol_mg": 10.0,
+            "sodium_mg": 100.0,
+            "potassium_mg": 200.0,
+            "water_g": 60.0,
+        },
+        n_products=2,
+        **inference_paths,
+    )
+    assert result.flags["low_protein"] is True
+    assert result.missing_input is False
+    assert any(item["code"] == "low_protein" for item in result.recommendations)

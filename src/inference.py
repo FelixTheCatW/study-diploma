@@ -44,6 +44,10 @@ DENSITY_FIELDS = (
     "potassium_mg",
     "water_g",
 )
+# Флаги считаются и по плотности белка, поэтому в инференсе нужна и она:
+# без неё low_protein никогда не срабатывает, а приём ошибочно помечается
+# как неполный (missing_input = True).
+FLAG_DENSITY_FIELDS = ("protein_g", *DENSITY_FIELDS)
 DEFAULT_MODEL_PATH = BASE_DIR / "models" / "clustering_pipeline.joblib"
 DEFAULT_THRESHOLDS_PATH = REPORTS_DIR / "recommendations" / "flag_thresholds.json"
 DEFAULT_SCOPE_PATH = REPORTS_DIR / "interpretation" / "cluster_scope.csv"
@@ -145,7 +149,7 @@ def _feature_row(values: dict[str, float | None], n_products: int) -> pd.DataFra
         "fat_g_mean_per_100g": float(values["fat_g"]),
         "carbohydrates_g_mean_per_100g": float(values["carbohydrates_g"]),
     }
-    for nutrient in DENSITY_FIELDS:
+    for nutrient in FLAG_DENSITY_FIELDS:
         value = values[nutrient]
         row[f"{nutrient}_mean_per_100kcal"] = (
             None if value is None else 100.0 * float(value) / energy
@@ -206,7 +210,7 @@ def infer_meal(
             if values[nutrient] is None
             else 100.0 * float(values[nutrient]) / float(values["energy_kcal"])
         )
-        for nutrient in DENSITY_FIELDS
+        for nutrient in FLAG_DENSITY_FIELDS
     }
     flags = flags_from_density(density_values, thresholds)
     recommendations = recommend(

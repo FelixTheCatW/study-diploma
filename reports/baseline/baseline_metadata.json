@@ -1,0 +1,17 @@
+{
+  "k": 3,
+  "n_meals": 10817,
+  "n_users": 611,
+  "rule_thresholds": {
+    "energy_high": 140.5,
+    "energy_median": 102.0,
+    "fiber_high": 1.813502824858757
+  },
+  "ari_rule_vs_clusters": 0.3754971701535045,
+  "nmi_rule_vs_clusters": 0.36205756463453437,
+  "n_iterations": 30.0,
+  "median_ari_users_bootstrap": 0.9789404116864782,
+  "median_ari_users_holdout": 0.9773602757856352,
+  "q1_ari_users_holdout": 0.959624360629052,
+  "min_ari_users_holdout": 0.9394490149530538
+}

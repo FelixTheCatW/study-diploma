@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from typing import Any
 
 import joblib
 import matplotlib
@@ -29,7 +30,13 @@ from src.clustering import (  # noqa: E402
     pca_projection,
     select_k,
 )
-from src.config import BASE_DIR, MEAL_TABLE_PATH, REPORTS_DIR  # noqa: E402
+from src.config import (  # noqa: E402
+    BASE_DIR,
+    MEAL_TABLE_PATH,
+    PRODUCT_MAP_PATH,
+    REPORTS_DIR,
+    USDA_DIR_NAME,
+)
 from src.features import FeatureTable, build_feature_table, feature_matrix  # noqa: E402
 
 
@@ -194,6 +201,33 @@ def _data_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _rel(path: Path) -> str:
+    """Путь относительно корня репозитория, если файл лежит внутри него."""
+    try:
+        return path.resolve().relative_to(BASE_DIR).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def data_sources(meal_table: Path, product_map: Path) -> dict[str, Any]:
+    """Версии справочника и таблицы сопоставления для воспроизводимости."""
+    rows: int | str = "missing"
+    if product_map.exists():
+        rows = int(len(pd.read_csv(product_map)))
+    return {
+        "usda_release": USDA_DIR_NAME,
+        "meal_table": {
+            "file": _rel(meal_table),
+            "sha256": _data_hash(meal_table),
+        },
+        "product_map": {
+            "file": _rel(product_map),
+            "rows": rows,
+            "sha256": _data_hash(product_map),
+        },
+    }
+
+
 def _write_report(
     path: Path,
     *,
@@ -203,7 +237,7 @@ def _write_report(
     selected: dict[str, object],
     sizes: pd.DataFrame,
     profiles: pd.DataFrame,
-    metadata: dict[str, object],
+    metadata: dict[str, Any],
 ) -> None:
     continuous = [
         feature
@@ -248,6 +282,10 @@ def _write_report(
         f"({len(features.continuous_columns)} непрерывных, "
         f"{len(features.indicator_columns)} индикаторов)",
         f"- SHA-256 таблицы приёмов: `{metadata['data_sha256']}`",
+        f"- Справочник: USDA FoodData Central, срез {metadata['data_sources']['usda_release']}",
+        f"- Таблица сопоставления: `{metadata['data_sources']['product_map']['file']}`, "
+        f"{metadata['data_sources']['product_map']['rows']} строк, "
+        f"SHA-256 `{metadata['data_sources']['product_map']['sha256']}`",
         "",
         "## Выбор K",
         "",
@@ -459,6 +497,7 @@ def main(argv: list[str] | None = None) -> int:
             "pandas": pd.__version__,
             "numpy": np.__version__,
         },
+        "data_sources": data_sources(Path(args.meal_table), PRODUCT_MAP_PATH),
         "cluster_sizes": sizes.to_dict(orient="records"),
     }
     (reports_dir / "run_metadata.json").write_text(
