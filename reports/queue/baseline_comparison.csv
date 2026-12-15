@@ -1,0 +1,13 @@
+k,method,n_incomplete,n_atypical,n_borderline,n_typical,n_other,overlap_with_queue,overlap_queue_rules,overlap_queue_random
+20,queue,20,0,0,0,0,20,2,0
+20,rules,20,0,0,0,0,2,2,0
+20,random,9,1,1,1,8,0,2,0
+20,sequential,7,2,0,1,10,0,2,0
+50,queue,50,0,0,0,0,50,27,0
+50,rules,50,0,0,0,0,27,27,0
+50,random,14,3,2,5,26,0,27,0
+50,sequential,17,3,0,1,29,6,27,0
+100,queue,100,0,0,0,0,100,99,1
+100,rules,100,0,0,0,0,99,99,1
+100,random,28,3,4,9,56,1,99,1
+100,sequential,25,8,2,8,57,6,99,1

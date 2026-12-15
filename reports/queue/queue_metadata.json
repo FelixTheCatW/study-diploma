@@ -1,0 +1,54 @@
+{
+  "created_at": "2026-12-15T13:59:14",
+  "n_meals": 10817,
+  "n_users": 611,
+  "n_clusters": 3,
+  "random_state": 42,
+  "model": {
+    "file": "models/clustering_pipeline.joblib",
+    "sha256": "7c6e74b27eb2bcd2fb764b72e165d4a320e26847f59cec40c0d86d2ae71c24e3"
+  },
+  "meal_table": {
+    "file": "data/processed/meal_table.csv",
+    "sha256": "4bdb11259e534c59e15ba4cea4d3c95d06f3da9658bb093cbd6ce797c9ccab13"
+  },
+  "constants": {
+    "completeness_fields": [
+      "fiber_g",
+      "sugars_g",
+      "saturated_fat_g",
+      "sodium_mg",
+      "potassium_mg",
+      "water_g"
+    ],
+    "atypical_percentile": 0.9,
+    "typical_percentile": 0.1,
+    "borderline_ratio": 0.9,
+    "group_priority": [
+      "incomplete",
+      "atypical",
+      "borderline",
+      "typical",
+      "other"
+    ],
+    "baseline_ks": [
+      20,
+      50,
+      100
+    ]
+  },
+  "thresholds": {
+    "saturated_fat_g_mean_per_100kcal": 1.6839285714285714,
+    "sugars_g_mean_per_100kcal": 3.87192118226601,
+    "sodium_mg_mean_per_100kcal": 141.54727793696273,
+    "fiber_g_mean_per_100kcal": 0.6206896551724138,
+    "protein_g_mean_per_100kcal": 4.546067415730337
+  },
+  "group_counts": {
+    "incomplete": 3086,
+    "atypical": 707,
+    "borderline": 280,
+    "typical": 955,
+    "other": 5789
+  }
+}
