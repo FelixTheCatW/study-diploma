@@ -1,0 +1,134 @@
+{
+  "created_at": "2026-12-18T14:39:34",
+  "purpose": "экспертная оценка 90 записей пилота (протокол 15.12.2026)",
+  "seed": 42,
+  "n_pilot": 90,
+  "strata": [
+    {
+      "stratum": "incomplete_zero",
+      "planned": 10
+    },
+    {
+      "stratum": "incomplete_partial",
+      "planned": 15
+    },
+    {
+      "stratum": "atypical",
+      "planned": 20
+    },
+    {
+      "stratum": "borderline",
+      "planned": 15
+    },
+    {
+      "stratum": "typical",
+      "planned": 20
+    },
+    {
+      "stratum": "other",
+      "planned": 10
+    }
+  ],
+  "stratum_counts": {
+    "atypical": 20,
+    "typical": 20,
+    "borderline": 15,
+    "incomplete_partial": 15,
+    "incomplete_zero": 10,
+    "other": 10
+  },
+  "cluster_counts": {
+    "1": 54,
+    "2": 21,
+    "0": 15
+  },
+  "example_meal_ids": [
+    "01a145f7330442d8d8e2925c83cc846f|2018-07-20|supper",
+    "b9036a2fee95e190aea963363ca5b41b|2018-11-07|lunch",
+    "daf7137a4227453fa9029976efd8f5e5|2018-10-19|lunch",
+    "1152f0a3aaf26983fe281e6f65a3075f|2018-08-14|breakfast"
+  ],
+  "expert_columns": [
+    "Код",
+    "Дата",
+    "Приём",
+    "Продукты",
+    "Число продуктов",
+    "Энергия, ккал на 100 г",
+    "Белки, г на 100 г",
+    "Жиры, г на 100 г",
+    "Углеводы, г на 100 г",
+    "Клетчатка, г на 100 г",
+    "Сахара, г на 100 г",
+    "Насыщенные жиры, г на 100 г",
+    "Холестерин, мг на 100 г",
+    "Натрий, мг на 100 г",
+    "Калий, мг на 100 г",
+    "Вода, г на 100 г",
+    "Белки, г на 100 ккал",
+    "Жиры, г на 100 ккал",
+    "Углеводы, г на 100 ккал",
+    "Клетчатка, г на 100 ккал",
+    "Сахара, г на 100 ккал",
+    "Насыщенные жиры, г на 100 ккал",
+    "Холестерин, мг на 100 ккал",
+    "Натрий, мг на 100 ккал",
+    "Калий, мг на 100 ккал",
+    "Вода, г на 100 ккал",
+    "1. Нужны уточнения (да/нет)",
+    "2. Интересен случай для разбора (да/нет)",
+    "3. Достаточно информации (да/нет/частично)",
+    "4. Какие выводы допустимы (одной фразой)",
+    "5. Комментарий (необязательно)"
+  ],
+  "response_columns": [
+    "1. Нужны уточнения (да/нет)",
+    "2. Интересен случай для разбора (да/нет)",
+    "3. Достаточно информации (да/нет/частично)",
+    "4. Какие выводы допустимы (одной фразой)",
+    "5. Комментарий (необязательно)"
+  ],
+  "hidden_from_expert": [
+    "cluster",
+    "cluster_name",
+    "distance",
+    "distance_percentile",
+    "centroid_ratio",
+    "stratum",
+    "queue_group",
+    "reasons",
+    "min_coverage",
+    "n_partial_nutrients",
+    "queue_rank",
+    "group_rank"
+  ],
+  "files_for_expert": [
+    "for_expert/expert_90.csv",
+    "for_expert/description.md",
+    "for_expert/instruction.md",
+    "for_expert/examples.md"
+  ],
+  "missing_translations": [],
+  "sources": {
+    "queue": {
+      "file": "reports/queue/queue_meals.csv.gz",
+      "sha256": "c1da8f5035159d9b13831bec3d978497936c735f9f16ced4549eee624cd577e2"
+    },
+    "meal_table": {
+      "file": "data/processed/meal_table.csv",
+      "sha256": "4bdb11259e534c59e15ba4cea4d3c95d06f3da9658bb093cbd6ce797c9ccab13"
+    },
+    "product_table": {
+      "file": "data/processed/product_table.csv",
+      "sha256": "cbb822ab21f092c38723f903f83325c3cc6bfa306872b8b2768a840c85b07eb2"
+    },
+    "translations": {
+      "file": "src/resources/product_ru.csv",
+      "sha256": "559cc368426ea7fa726351daf571ad6e43f8a463b0d209624da698974b10d793"
+    }
+  },
+  "expert_table": {
+    "file": "reports/expert_pack/for_expert/expert_90.csv",
+    "sha256": "2ee1f4718e44d982a624537b6554d2f3a086fa5715572dd84cfc123b513c09fe"
+  }
+}
